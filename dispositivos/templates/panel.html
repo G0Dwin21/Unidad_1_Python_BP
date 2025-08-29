@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Panel de dispositivos</title>
+</head>
+<body>
+  <h1>Panel de Dispositivos</h1>
+
+  <ul>
+    {% for d in dispositivos %}
+      <li>
+        {{ d.nombre }} → Consumo: {{ d.consumo }} / Límite: {{ d.limite }}
+        {% if d.consumo > d.limite %}
+          (CRÍTICO)
+        {% else %}
+          (OK)
+        {% endif %}
+      </li>
+    {% endfor %}
+  </ul>
+</body>
+</html>
+
